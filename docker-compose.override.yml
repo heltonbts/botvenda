@@ -1,0 +1,20 @@
+# Dev no Mac: carregado automaticamente pelo `docker compose up`.
+# Sem Caddy/TLS — acesso direto em http://localhost:3000.
+# (Em producao use: docker compose --profile prod -f docker-compose.yml up -d)
+services:
+  web:
+    environment:
+      COOKIE_SECURE: "false"
+    ports:
+      - "3000:3000"
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+
+  bot:
+    # Exposto so localmente para debug da API interna; nunca em producao.
+    ports:
+      - "127.0.0.1:8080:8080"
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
